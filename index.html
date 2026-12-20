@@ -3,88 +3,454 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudo CACD — IA &amp; Firebase</title>
+  <title>Estudo CACD — Plataforma Inteligente para Diplomatas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
-    .container { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; }
-    .card { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid #334155; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; }
-    input, select, textarea, button {
-      border-radius: 8px; border: 1px solid #475569; padding: 10px 12px;
-      background: #0f172a; color: var(--text); font-size: 14px;
+    :root {
+      --bg: #070b14;
+      --sidebar: #0d1322;
+      --surface: #111827;
+      --surface-2: #161f33;
+      --border: rgba(148, 163, 184, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --gold: #d4af37;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --danger: #ef4444;
+      --success: #10b981;
     }
-    button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; border: none; }
-    button.secondary { background: #334155; color: var(--text); }
-    .hidden { display: none; }
-    .log { white-space: pre-wrap; background: #020617; padding: 12px; border-radius: 8px; min-height: 120px; }
-    .nota { border-bottom: 1px solid #334155; padding: 10px 0; }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #111c36 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Auth Screen */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+    }
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d4af37, #8a6d1f);
+      display: grid;
+      place-items: center;
+      color: #070b14;
+      font-weight: 700;
+    }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    .auth-card h1 { margin: 8px 0 6px; font-size: 28px; }
+    .auth-sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; line-height: 1.5; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    input, select, textarea {
+      width: 100%;
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    .field { margin-bottom: 16px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-gold { background: linear-gradient(135deg, #d4af37, #b59224); color: #070b14; }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .btn-danger { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.25); padding: 6px 10px; font-size: 12px; }
+
+    /* App Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .nav-list { display: grid; gap: 6px; margin-top: 28px; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+    .nav-item.active { background: rgba(59,130,246,0.14); color: #93c5fd; border: 1px solid rgba(59,130,246,0.25); }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .user-chip {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .main { padding: 32px 40px; max-width: 1160px; width: 100%; }
+    .page-header { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .page-header h2 { margin: 0 0 6px; font-size: 28px; }
+    .page-header p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat-value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+    }
+    .badge.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+
+    /* Chat */
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 230px);
+      min-height: 460px;
+    }
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.ai { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chip-btn:hover { color: var(--text); border-color: var(--accent); }
+
+    /* Notes */
+    .nota-item {
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .nota-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .nota-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(212, 175, 55, 0.12);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { height: auto; position: relative; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .main { padding: 20px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="card">
-      <h1>Estudo CACD</h1>
-      <p style="color: var(--muted); margin: 0;">Plataforma de estudos para o concurso de diplomata com Firebase e Gemini.</p>
-    </div>
 
-    <!-- Autenticação -->
-    <div id="auth-box" class="card">
-      <h2>Entrar ou criar conta</h2>
-      <div class="row">
+  <!-- TELA DE LOGIN -->
+  <div id="auth-box" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="brand-mark">
+        <div class="brand-badge">IR</div>
+        <span style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Carreira Diplomática</span>
+      </div>
+      <h1 class="serif">Estudo CACD</h1>
+      <p class="auth-sub">Plataforma de alto desempenho com Tutor Gemini integrado, fichamentos em nuvem e preparação estratégica para o TPS e fases discursivas.</p>
+
+      <div class="field">
+        <label for="email">E-mail</label>
         <input id="email" type="email" placeholder="seu@email.com" />
-        <input id="password" type="password" placeholder="Senha (mín. 6 caracteres)" />
-        <button id="btn-login">Entrar</button>
-        <button id="btn-register" class="secondary">Cadastrar</button>
       </div>
-      <p id="auth-status" style="color: var(--muted);"></p>
+      <div class="field">
+        <label for="password">Senha</label>
+        <input id="password" type="password" placeholder="Mínimo 6 caracteres" />
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;">
+        <button id="btn-login" class="btn btn-gold">Entrar</button>
+        <button id="btn-register" class="btn btn-ghost">Criar conta</button>
+      </div>
+      <p id="auth-status" style="color:#fca5a5;font-size:13px;margin:14px 0 0;min-height:18px;"></p>
     </div>
+  </div>
 
-    <!-- Área logada -->
-    <div id="app-box" class="hidden" style="display: none; gap: 16px;">
-      <div class="card row" style="justify-content: space-between; align-items: center;">
-        <span id="user-label"></span>
-        <button id="btn-logout" class="secondary">Sair</button>
-      </div>
-
-      <!-- Chave Gemini (apenas no navegador) -->
-      <div class="card">
-        <h3>Chave da API do Gemini (salva só neste navegador)</h3>
-        <div class="row">
-          <input id="gemini-key" type="password" placeholder="Cole sua AIza... key" style="flex: 1;" />
-          <button id="btn-save-key">Salvar chave</button>
+  <!-- APLICAÇÃO LOGADA -->
+  <div id="app-box" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand-mark">
+        <div class="brand-badge">IR</div>
+        <div>
+          <div class="serif" style="font-weight:700;font-size:18px;line-height:1.1;">Estudo CACD</div>
+          <div style="font-size:11px;color:var(--muted);">Workspace Diplomático</div>
         </div>
       </div>
 
-      <!-- Tutor Gemini -->
-      <div class="card">
-        <h3>Tutor Gemini — CACD</h3>
-        <div class="row" style="margin-bottom: 8px;">
-          <select id="materia">
-            <option>Política Internacional</option>
-            <option>História do Brasil</option>
-            <option>Direito</option>
-            <option>Economia</option>
-            <option>Português</option>
-            <option>Inglês</option>
-          </select>
-          <input id="prompt" type="text" placeholder="Ex.: Crie 3 itens estilo CESPE sobre o Barão do Rio Branco" style="flex: 1;" />
-          <button id="btn-ask">Perguntar</button>
-        </div>
-        <div id="ai-output" class="log">A resposta do Gemini aparecerá aqui.</div>
-      </div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-tab="dashboard"><i data-lucide="layout-dashboard" width="18"></i> Visão Geral</button>
+        <button class="nav-item" data-tab="tutor"><i data-lucide="sparkles" width="18"></i> Tutor Gemini IA</button>
+        <button class="nav-item" data-tab="notas"><i data-lucide="book-open" width="18"></i> Fichamentos</button>
+        <button class="nav-item" data-tab="config"><i data-lucide="settings" width="18"></i> Configurações da IA</button>
+      </nav>
 
-      <!-- Anotações no Firestore -->
-      <div class="card">
-        <h3>Fichamento / Resumos (Firestore)</h3>
-        <div class="row" style="margin-bottom: 8px;">
-          <textarea id="nota-texto" rows="2" placeholder="Escreva um resumo ou ponto-chave..." style="flex: 1;"></textarea>
-          <button id="btn-save-nota">Salvar</button>
+      <div class="sidebar-footer">
+        <div id="user-label" class="user-chip"></div>
+        <button id="btn-logout" class="btn btn-ghost" style="width:100%;">
+          <i data-lucide="log-out" width="16"></i> Sair da conta
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- ABA: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-pane">
+        <div class="page-header">
+          <div>
+            <h2 class="serif">Painel de Preparação</h2>
+            <p>Acompanhe seus fichamentos e acesse seu mentor de IA para o concurso de diplomata.</p>
+          </div>
+          <button class="btn btn-gold" onclick="switchTab('tutor')">
+            <i data-lucide="sparkles" width="16"></i> Abrir Tutor Gemini
+          </button>
         </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="stat-label">Fichamentos Salvos</div>
+            <div id="stat-notas" class="stat-value">0</div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Status do Tutor Gemini</div>
+            <div style="margin-top:12px;">
+              <span id="stat-ai-badge" class="badge warn">Chave pendente</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="stat-label">Banco de Dados</div>
+            <div style="margin-top:12px;">
+              <span class="badge">Firestore conectado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Disciplinas do Edital</h3>
+          <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">Clique em qualquer matéria para iniciar uma sessão direta no Tutor Gemini.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="chip-btn" onclick="startSubject('Política Internacional')">Política Internacional</button>
+            <button class="chip-btn" onclick="startSubject('História do Brasil')">História do Brasil</button>
+            <button class="chip-btn" onclick="startSubject('História Mundial')">História Mundial</button>
+            <button class="chip-btn" onclick="startSubject('Direito')">Direito</button>
+            <button class="chip-btn" onclick="startSubject('Economia')">Economia</button>
+            <button class="chip-btn" onclick="startSubject('Língua Portuguesa')">Língua Portuguesa</button>
+            <button class="chip-btn" onclick="startSubject('Língua Inglesa')">Língua Inglesa</button>
+            <button class="chip-btn" onclick="startSubject('Geografia')">Geografia</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: TUTOR GEMINI -->
+      <section id="tab-tutor" class="tab-pane hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="serif">Tutor Gemini — CACD</h2>
+            <p>Mentor especializado com rigor acadêmico para TPS, 2ª e 3ª fases.</p>
+          </div>
+          <div style="min-width:220px;">
+            <select id="materia">
+              <option>Política Internacional</option>
+              <option>História do Brasil</option>
+              <option>História Mundial</option>
+              <option>Direito</option>
+              <option>Economia</option>
+              <option>Língua Portuguesa</option>
+              <option>Língua Inglesa</option>
+              <option>Geografia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="quick-prompts">
+          <button class="chip-btn" data-prompt="Crie 3 itens inéditos no estilo CESPE/CEBRASPE (Certo/Errado) sobre um tema clássico desta disciplina e forneça o gabarito comentado.">Gerar 3 itens CESPE</button>
+          <button class="chip-btn" data-prompt="Faça um resumo estruturado de alto nível sobre o tópico mais cobrado desta disciplina no CACD nos últimos anos.">Resumo de alto nível</button>
+          <button class="chip-btn" data-prompt="Proponha uma questão discursiva de 3ª fase com espelho de correção.">Simular 3ª fase</button>
+        </div>
+
+        <div class="chat-box card">
+          <div id="chat-messages" class="chat-messages">
+            <div class="msg ai">Olá! Sou seu Tutor Gemini para o CACD. Selecione a disciplina acima e faça sua pergunta — ou clique em um dos atalhos.</div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <input id="prompt" type="text" placeholder="Digite sua dúvida, tema de redação ou pedido de questões..." />
+            <button id="btn-ask" class="btn btn-primary">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: FICHAMENTOS -->
+      <section id="tab-notas" class="tab-pane hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="serif">Fichamentos &amp; Resumos</h2>
+            <p>Todos os seus registros são sincronizados automaticamente no Firebase Firestore.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="field">
+            <label for="nota-materia">Disciplina</label>
+            <select id="nota-materia">
+              <option>Política Internacional</option>
+              <option>História do Brasil</option>
+              <option>História Mundial</option>
+              <option>Direito</option>
+              <option>Economia</option>
+              <option>Língua Portuguesa</option>
+              <option>Língua Inglesa</option>
+              <option>Geografia</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="nota-texto">Conteúdo do fichamento</label>
+            <textarea id="nota-texto" rows="3" placeholder="Cole trechos de doutrina, datas, teses ou resumos..."></textarea>
+          </div>
+          <button id="btn-save-nota" class="btn btn-gold">
+            <i data-lucide="save" width="16"></i> Salvar no Firestore
+          </button>
+        </div>
+
         <div id="notas-lista"></div>
-      </div>
-    </div>
+      </section>
+
+      <!-- ABA: CONFIGURAÇÕES -->
+      <section id="tab-config" class="tab-pane hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="serif">Configurações da IA</h2>
+            <p>Sua chave da API do Gemini fica armazenada apenas localmente neste navegador.</p>
+          </div>
+        </div>
+        <div class="card" style="max-width:620px;">
+          <div class="field">
+            <label for="gemini-key">Chave da API do Google Gemini</label>
+            <input id="gemini-key" type="password" placeholder="Cole sua chave AIza..." />
+          </div>
+          <button id="btn-save-key" class="btn btn-primary">Salvar chave no navegador</button>
+          <p id="key-status" style="color:var(--muted);font-size:13px;margin-top:12px;"></p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script type="module" src="./app.js"></script>
