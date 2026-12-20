@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudo CACD — IA &amp; Firebase</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 960px; margin: 0 auto; display: grid; gap: 16px; }
+    .card { background: var(--card); border-radius: 12px; padding: 20px; border: 1px solid #334155; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    input, select, textarea, button {
+      border-radius: 8px; border: 1px solid #475569; padding: 10px 12px;
+      background: #0f172a; color: var(--text); font-size: 14px;
+    }
+    button { background: var(--accent); color: #0f172a; font-weight: 700; cursor: pointer; border: none; }
+    button.secondary { background: #334155; color: var(--text); }
+    .hidden { display: none; }
+    .log { white-space: pre-wrap; background: #020617; padding: 12px; border-radius: 8px; min-height: 120px; }
+    .nota { border-bottom: 1px solid #334155; padding: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Estudo CACD</h1>
+      <p style="color: var(--muted); margin: 0;">Plataforma de estudos para o concurso de diplomata com Firebase e Gemini.</p>
+    </div>
+
+    <!-- Autenticação -->
+    <div id="auth-box" class="card">
+      <h2>Entrar ou criar conta</h2>
+      <div class="row">
+        <input id="email" type="email" placeholder="seu@email.com" />
+        <input id="password" type="password" placeholder="Senha (mín. 6 caracteres)" />
+        <button id="btn-login">Entrar</button>
+        <button id="btn-register" class="secondary">Cadastrar</button>
+      </div>
+      <p id="auth-status" style="color: var(--muted);"></p>
+    </div>
+
+    <!-- Área logada -->
+    <div id="app-box" class="hidden" style="display: none; gap: 16px;">
+      <div class="card row" style="justify-content: space-between; align-items: center;">
+        <span id="user-label"></span>
+        <button id="btn-logout" class="secondary">Sair</button>
+      </div>
+
+      <!-- Chave Gemini (apenas no navegador) -->
+      <div class="card">
+        <h3>Chave da API do Gemini (salva só neste navegador)</h3>
+        <div class="row">
+          <input id="gemini-key" type="password" placeholder="Cole sua AIza... key" style="flex: 1;" />
+          <button id="btn-save-key">Salvar chave</button>
+        </div>
+      </div>
+
+      <!-- Tutor Gemini -->
+      <div class="card">
+        <h3>Tutor Gemini — CACD</h3>
+        <div class="row" style="margin-bottom: 8px;">
+          <select id="materia">
+            <option>Política Internacional</option>
+            <option>História do Brasil</option>
+            <option>Direito</option>
+            <option>Economia</option>
+            <option>Português</option>
+            <option>Inglês</option>
+          </select>
+          <input id="prompt" type="text" placeholder="Ex.: Crie 3 itens estilo CESPE sobre o Barão do Rio Branco" style="flex: 1;" />
+          <button id="btn-ask">Perguntar</button>
+        </div>
+        <div id="ai-output" class="log">A resposta do Gemini aparecerá aqui.</div>
+      </div>
+
+      <!-- Anotações no Firestore -->
+      <div class="card">
+        <h3>Fichamento / Resumos (Firestore)</h3>
+        <div class="row" style="margin-bottom: 8px;">
+          <textarea id="nota-texto" rows="2" placeholder="Escreva um resumo ou ponto-chave..." style="flex: 1;"></textarea>
+          <button id="btn-save-nota">Salvar</button>
+        </div>
+        <div id="notas-lista"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
