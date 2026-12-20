@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estudo CACD — Plataforma Inteligente para Diplomatas</title>
+  <title>Lexis Prep — Plataforma Inteligente para Concursos &amp; CACD</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
@@ -22,6 +22,7 @@
       --accent-hover: #2563eb;
       --danger: #ef4444;
       --success: #10b981;
+      --warn: #f59e0b;
     }
 
     * { box-sizing: border-box; }
@@ -102,6 +103,7 @@
       transition: all 0.18s;
       font-family: inherit;
     }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-gold { background: linear-gradient(135deg, #d4af37, #b59224); color: #070b14; }
@@ -164,6 +166,7 @@
     .page-header p { margin: 0; color: var(--muted); font-size: 14px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -184,6 +187,8 @@
       color: #6ee7b7;
     }
     .badge.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .badge.closed { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .badge.ai { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
 
     /* Chat */
     .chat-box {
@@ -224,10 +229,10 @@
       font-size: 12px;
       cursor: pointer;
     }
-    .chip-btn:hover { color: var(--text); border-color: var(--accent); }
+    .chip-btn:hover, .chip-btn.active { color: var(--text); border-color: var(--accent); background: rgba(59,130,246,0.16); }
 
-    /* Notes */
-    .nota-item {
+    /* Notes & Concursos */
+    .nota-item, .edital-card {
       background: #0a0f1c;
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -238,7 +243,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .nota-tag {
       font-size: 11px;
@@ -248,11 +255,22 @@
       padding: 4px 8px;
       border-radius: 6px;
     }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+    .sources-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #0a0f1c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 13px;
+    }
+    .sources-box a { color: #93c5fd; text-decoration: none; }
+    .sources-box a:hover { text-decoration: underline; }
 
     @media (max-width: 860px) {
       .app-shell { grid-template-columns: 1fr; }
       .sidebar { height: auto; position: relative; }
-      .grid-3 { grid-template-columns: 1fr; }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
       .main { padding: 20px; }
     }
   </style>
@@ -263,11 +281,11 @@
   <div id="auth-box" class="auth-wrapper">
     <div class="auth-card">
       <div class="brand-mark">
-        <div class="brand-badge">IR</div>
-        <span style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">Carreira Diplomática</span>
+        <div class="brand-badge">LP</div>
+        <span style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">CACD &amp; Multiconcursos</span>
       </div>
-      <h1 class="serif">Estudo CACD</h1>
-      <p class="auth-sub">Plataforma de alto desempenho com Tutor Gemini integrado, fichamentos em nuvem e preparação estratégica para o TPS e fases discursivas.</p>
+      <h1 class="serif">Lexis Prep</h1>
+      <p class="auth-sub">Plataforma de alto desempenho com Tutor Gemini integrado, radar de concursos com IA, fichamentos em nuvem e trilha multiconcursos.</p>
 
       <div class="field">
         <label for="email">E-mail</label>
@@ -290,16 +308,18 @@
   <div id="app-box" class="app-shell hidden">
     <aside class="sidebar">
       <div class="brand-mark">
-        <div class="brand-badge">IR</div>
+        <div class="brand-badge">LP</div>
         <div>
-          <div class="serif" style="font-weight:700;font-size:18px;line-height:1.1;">Estudo CACD</div>
-          <div style="font-size:11px;color:var(--muted);">Workspace Diplomático</div>
+          <div class="serif" style="font-weight:700;font-size:18px;line-height:1.1;">Lexis Prep</div>
+          <div style="font-size:11px;color:var(--muted);">Workspace de Estudos</div>
         </div>
       </div>
 
       <nav class="nav-list">
         <button class="nav-item active" data-tab="dashboard"><i data-lucide="layout-dashboard" width="18"></i> Visão Geral</button>
         <button class="nav-item" data-tab="tutor"><i data-lucide="sparkles" width="18"></i> Tutor Gemini IA</button>
+        <button class="nav-item" data-tab="concursos"><i data-lucide="radar" width="18"></i> Concursos</button>
+        <button class="nav-item" data-tab="multiconcursos"><i data-lucide="layers" width="18"></i> Multiconcursos</button>
         <button class="nav-item" data-tab="notas"><i data-lucide="book-open" width="18"></i> Fichamentos</button>
         <button class="nav-item" data-tab="config"><i data-lucide="settings" width="18"></i> Configurações da IA</button>
       </nav>
@@ -318,7 +338,7 @@
         <div class="page-header">
           <div>
             <h2 class="serif">Painel de Preparação</h2>
-            <p>Acompanhe seus fichamentos e acesse seu mentor de IA para o concurso de diplomata.</p>
+            <p>Acompanhe seus fichamentos, radar de editais e mentor de IA no Lexis Prep.</p>
           </div>
           <button class="btn btn-gold" onclick="switchTab('tutor')">
             <i data-lucide="sparkles" width="16"></i> Abrir Tutor Gemini
@@ -345,7 +365,7 @@
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px;">Disciplinas do Edital</h3>
+          <h3 style="margin:0 0 8px;">Disciplinas do Edital (CACD)</h3>
           <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">Clique em qualquer matéria para iniciar uma sessão direta no Tutor Gemini.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="chip-btn" onclick="startSubject('Política Internacional')">Política Internacional</button>
@@ -364,10 +384,10 @@
       <section id="tab-tutor" class="tab-pane hidden">
         <div class="page-header">
           <div>
-            <h2 class="serif">Tutor Gemini — CACD</h2>
-            <p>Mentor especializado com rigor acadêmico para TPS, 2ª e 3ª fases.</p>
+            <h2 class="serif">Tutor Gemini — Lexis Prep</h2>
+            <p>Mentor especializado com rigor acadêmico para TPS, 2ª e 3ª fases e editais gerais.</p>
           </div>
-          <div style="min-width:220px;">
+          <div style="min-width:240px;">
             <select id="materia">
               <option>Política Internacional</option>
               <option>História do Brasil</option>
@@ -377,23 +397,123 @@
               <option>Língua Portuguesa</option>
               <option>Língua Inglesa</option>
               <option>Geografia</option>
+              <option>Direito Constitucional</option>
+              <option>Direito Administrativo</option>
+              <option>Administração Pública</option>
+              <option>Raciocínio Lógico</option>
             </select>
           </div>
         </div>
 
         <div class="quick-prompts">
           <button class="chip-btn" data-prompt="Crie 3 itens inéditos no estilo CESPE/CEBRASPE (Certo/Errado) sobre um tema clássico desta disciplina e forneça o gabarito comentado.">Gerar 3 itens CESPE</button>
-          <button class="chip-btn" data-prompt="Faça um resumo estruturado de alto nível sobre o tópico mais cobrado desta disciplina no CACD nos últimos anos.">Resumo de alto nível</button>
-          <button class="chip-btn" data-prompt="Proponha uma questão discursiva de 3ª fase com espelho de correção.">Simular 3ª fase</button>
+          <button class="chip-btn" data-prompt="Faça um resumo estruturado de alto nível sobre o tópico mais cobrado desta disciplina nos últimos anos.">Resumo de alto nível</button>
+          <button class="chip-btn" data-prompt="Proponha uma questão discursiva com espelho de correção.">Simular discursiva</button>
         </div>
 
         <div class="chat-box card">
           <div id="chat-messages" class="chat-messages">
-            <div class="msg ai">Olá! Sou seu Tutor Gemini para o CACD. Selecione a disciplina acima e faça sua pergunta — ou clique em um dos atalhos.</div>
+            <div class="msg ai">Olá! Sou seu Tutor Gemini no Lexis Prep. Selecione a disciplina acima e faça sua pergunta — ou clique em um dos atalhos.</div>
           </div>
           <div style="display:flex;gap:10px;">
             <input id="prompt" type="text" placeholder="Digite sua dúvida, tema de redação ou pedido de questões..." />
             <button id="btn-ask" class="btn btn-primary">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA: CONCURSOS -->
+      <section id="tab-concursos" class="tab-pane hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="serif">Radar de Concursos</h2>
+            <p>O Gemini pesquisa na web em tempo real para listar editais abertos, previstos e encerrados — com links das fontes.</p>
+          </div>
+          <button id="btn-sync-ia" class="btn btn-primary">
+            <i data-lucide="refresh-cw" width="16"></i> Atualizar Radar com Gemini
+          </button>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input id="radar-foco" type="text" placeholder="Foco opcional (ex.: Diplomacia, Área Fiscal, Tribunais, RJ...)" style="flex:1;min-width:240px;" />
+          <span id="radar-updated" style="font-size:12px;color:var(--muted);">Ainda não atualizado nesta sessão</span>
+        </div>
+
+        <div class="filter-row">
+          <button class="chip-btn active" data-status="todos">Todos</button>
+          <button class="chip-btn" data-status="aberto">Abertos</button>
+          <button class="chip-btn" data-status="previsto">A abrir / Previstos</button>
+          <button class="chip-btn" data-status="encerrado">Encerrados</button>
+        </div>
+
+        <div id="radar-status-msg" style="color:var(--muted);font-size:13px;margin-bottom:10px;"></div>
+        <div id="editais-lista"></div>
+        <div id="radar-sources" class="sources-box hidden"></div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3 style="margin:0 0 12px;">Cadastrar edital manual no Firestore (opcional)</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="edital-titulo">Concurso / Órgão</label>
+              <input id="edital-titulo" type="text" placeholder="Ex.: CACD — Instituto Rio Branco" />
+            </div>
+            <div class="field">
+              <label for="edital-banca">Banca &amp; Atualização</label>
+              <input id="edital-banca" type="text" placeholder="Ex.: CEBRASPE · Atualizado em 12/2026" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="edital-status">Status</label>
+              <select id="edital-status">
+                <option value="aberto">Aberto</option>
+                <option value="previsto">A abrir / Previsto</option>
+                <option value="encerrado">Encerrado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="edital-resumo">Observações / Prazo</label>
+              <input id="edital-resumo" type="text" placeholder="Ex.: Inscrições, fases ou foco de revisão" />
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="btn-save-edital" class="btn btn-gold"><i data-lucide="plus" width="16"></i> Salvar no radar</button>
+            <button id="btn-ia-edital" class="btn btn-ghost"><i data-lucide="sparkles" width="16"></i> Analisar com Gemini</button>
+          </div>
+          <p id="edital-status-msg" style="color:var(--muted);font-size:13px;margin:10px 0 0;"></p>
+        </div>
+      </section>
+
+      <!-- ABA: MULTICONCURSOS -->
+      <section id="tab-multiconcursos" class="tab-pane hidden">
+        <div class="page-header">
+          <div>
+            <h2 class="serif">Trilha Multiconcursos</h2>
+            <p>Expansão do Lexis Prep para outras carreiras, áreas jurídicas, fiscais, policiais e administrativas.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <span class="nota-tag">ÁREA JURÍDICA &amp; DIPLOMACIA</span>
+            <h3 style="margin:10px 0 6px;">Carreiras de Estado</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Direito Constitucional, Administrativo, Internacional e peças discursivas.</p>
+            <button class="btn btn-ghost" onclick="startSubject('Direito Constitucional')">Treinar no Tutor IA</button>
+          </div>
+          <div class="card">
+            <span class="nota-tag">CONTROLE &amp; GESTÃO</span>
+            <h3 style="margin:10px 0 6px;">Área Fiscal &amp; Administrativa</h3>
+            <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Administração Pública, Raciocínio Lógico, Economia e análise de edital.</p>
+            <button class="btn btn-ghost" onclick="startSubject('Administração Pública')">Treinar no Tutor IA</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Gerador de Plano Cruzado (CACD + Outro Concurso)</h3>
+          <p style="color:var(--muted);font-size:14px;margin:0 0 12px;">Informe o concurso secundário e peça ao Gemini um cronograma aproveitando a base do CACD.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input id="multi-alvo" type="text" placeholder="Ex.: Consultor Legislativo, Analista TCU, Diplomacia..." style="flex:1;min-width:240px;" />
+            <button id="btn-multi-plano" class="btn btn-primary">Gerar plano com Gemini</button>
           </div>
         </div>
       </section>
@@ -419,6 +539,10 @@
               <option>Língua Portuguesa</option>
               <option>Língua Inglesa</option>
               <option>Geografia</option>
+              <option>Direito Constitucional</option>
+              <option>Direito Administrativo</option>
+              <option>Administração Pública</option>
+              <option>Raciocínio Lógico</option>
             </select>
           </div>
           <div class="field">
