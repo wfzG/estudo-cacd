@@ -10,14 +10,17 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      --bg: #070b14;
-      --sidebar: #0d1322;
-      --surface: #111827;
-      --surface-2: #161f33;
-      --border: rgba(148, 163, 184, 0.14);
-      --text: #f1f5f9;
+      --bg: #060a14;
+      --sidebar: #0b1222;
+      --surface: #10192e;
+      --surface-2: #16223d;
+      --border: rgba(212, 175, 55, 0.12);
+      --border-light: rgba(148, 163, 184, 0.12);
+      --text: #f4f6fa;
       --muted: #94a3b8;
       --gold: #d4af37;
+      --gold-hover: #c49f2d;
+      --gold-bg: rgba(212, 175, 55, 0.1);
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --danger: #ef4444;
@@ -29,7 +32,7 @@
     body {
       margin: 0;
       font-family: "Inter", system-ui, sans-serif;
-      background: radial-gradient(circle at top right, #111c36 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top right, #0e1c3a 0%, var(--bg) 60%);
       color: var(--text);
       min-height: 100vh;
     }
@@ -45,48 +48,53 @@
     }
     .auth-card {
       width: 100%;
-      max-width: 440px;
-      background: rgba(17, 24, 39, 0.9);
+      max-width: 460px;
+      background: rgba(11, 18, 34, 0.95);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 36px;
+      padding: 40px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
     }
-    .brand-mark {
-      display: inline-flex;
+    .brand-mark-auth {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 8px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #d4af37, #8a6d1f);
-      display: grid;
-      place-items: center;
-      color: #070b14;
-      font-weight: 700;
+    .crest-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #16223d, #0b1222);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
     }
     .serif { font-family: "Playfair Display", Georgia, serif; }
-    .auth-card h1 { margin: 8px 0 6px; font-size: 28px; }
+    .auth-card h1 { margin: 8px 0 2px; font-size: 32px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
+    .auth-tagline { color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 14px; }
     .auth-sub { color: var(--muted); font-size: 14px; margin: 0 0 24px; line-height: 1.5; }
 
-    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    label { display: block; font-size: 11px; font-weight: 600; color: var(--gold); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.06em; text-align: left; }
     input, select, textarea {
       width: 100%;
-      background: #0a0f1c;
-      border: 1px solid var(--border);
+      background: #060a14;
+      border: 1px solid var(--border-light);
       color: var(--text);
       border-radius: 10px;
       padding: 11px 14px;
       font-size: 14px;
       font-family: inherit;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.15); }
     .field { margin-bottom: 16px; }
 
     .btn {
@@ -106,8 +114,9 @@
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
-    .btn-gold { background: linear-gradient(135deg, #d4af37, #b59224); color: #070b14; }
-    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-hover)); color: #060a14; }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border-light); }
     .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.04); }
     .btn-danger { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.25); padding: 6px 10px; font-size: 12px; }
 
@@ -127,7 +136,25 @@
       top: 0;
       height: 100vh;
     }
-    .nav-list { display: grid; gap: 6px; margin-top: 28px; }
+    .brand-mark-sidebar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .crest-mini {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #10192e;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+    .nav-list { display: grid; gap: 6px; margin-top: 24px; }
     .nav-item {
       display: flex;
       align-items: center;
@@ -143,13 +170,13 @@
       text-align: left;
       width: 100%;
     }
-    .nav-item:hover { background: rgba(255,255,255,0.04); color: var(--text); }
-    .nav-item.active { background: rgba(59,130,246,0.14); color: #93c5fd; border: 1px solid rgba(59,130,246,0.25); }
+    .nav-item:hover { background: rgba(255,255,255,0.03); color: var(--text); }
+    .nav-item.active { background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.25); }
 
     .sidebar-footer {
       margin-top: auto;
       padding-top: 16px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--border-light);
     }
     .user-chip {
       font-size: 12px;
@@ -162,7 +189,7 @@
 
     .main { padding: 32px 40px; max-width: 1160px; width: 100%; }
     .page-header { margin-bottom: 24px; display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-    .page-header h2 { margin: 0 0 6px; font-size: 28px; }
+    .page-header h2 { margin: 0 0 6px; font-size: 28px; color: #fff; }
     .page-header p { margin: 0; color: var(--muted); font-size: 14px; }
 
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
@@ -172,9 +199,10 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
     .stat-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .stat-value { font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .stat-value { font-size: 28px; font-weight: 700; margin-top: 8px; color: var(--gold); }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -188,7 +216,7 @@
     }
     .badge.warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
     .badge.closed { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
-    .badge.ai { background: rgba(59, 130, 246, 0.16); color: #93c5fd; }
+    .badge.ai { background: var(--gold-bg); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.2); }
 
     /* Chat */
     .chat-box {
@@ -201,7 +229,7 @@
       flex: 1;
       overflow-y: auto;
       padding: 16px;
-      background: #0a0f1c;
+      background: #060a14;
       border: 1px solid var(--border);
       border-radius: 12px;
       display: flex;
@@ -217,23 +245,24 @@
       line-height: 1.6;
       white-space: pre-wrap;
     }
-    .msg.user { align-self: flex-end; background: var(--accent); color: #fff; }
+    .msg.user { align-self: flex-end; background: var(--gold); color: #060a14; font-weight: 500; }
     .msg.ai { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
     .quick-prompts { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     .chip-btn {
       background: var(--surface-2);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-light);
       color: var(--muted);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
       cursor: pointer;
+      transition: all 0.15s;
     }
-    .chip-btn:hover, .chip-btn.active { color: var(--text); border-color: var(--accent); background: rgba(59,130,246,0.16); }
+    .chip-btn:hover, .chip-btn.active { color: var(--gold); border-color: var(--gold); background: var(--gold-bg); }
 
     /* Notes & Concursos */
     .nota-item, .edital-card {
-      background: #0a0f1c;
+      background: #060a14;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
@@ -251,20 +280,21 @@
       font-size: 11px;
       font-weight: 600;
       color: var(--gold);
-      background: rgba(212, 175, 55, 0.12);
+      background: var(--gold-bg);
       padding: 4px 8px;
       border-radius: 6px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
     }
     .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
     .sources-box {
       margin-top: 16px;
       padding: 14px 16px;
-      background: #0a0f1c;
+      background: #060a14;
       border: 1px solid var(--border);
       border-radius: 12px;
       font-size: 13px;
     }
-    .sources-box a { color: #93c5fd; text-decoration: none; }
+    .sources-box a { color: var(--gold); text-decoration: none; }
     .sources-box a:hover { text-decoration: underline; }
 
     @media (max-width: 860px) {
@@ -280,12 +310,18 @@
   <!-- TELA DE LOGIN -->
   <div id="auth-box" class="auth-wrapper">
     <div class="auth-card">
-      <div class="brand-mark">
-        <div class="brand-badge">LP</div>
-        <span style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">CACD &amp; Multiconcursos</span>
+      <div class="brand-mark-auth">
+        <div class="crest-badge">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v4h-2zm0 6h2v4h-2z" opacity="0.15"/>
+            <path d="M12 3a9 9 0 0 0-9 9c0 1.95.62 3.75 1.68 5.22L12 11.5V3zm0 0v8.5l7.32 5.72A9 9 0 0 0 12 3zm0 10.5-5.5 4.28a9 9 0 0 0 11 0L12 13.5z" opacity="0.3"/>
+            <path d="M12 5.5l-3.5 3.5h7L12 5.5zM7 11v6h10v-6H7zm2 4h6v-2H9v2z" fill="var(--gold)"/>
+          </svg>
+        </div>
+        <h1 class="serif">LEXIS PREP</h1>
+        <span class="auth-tagline">Estudo &amp; Diplomacia de Alto Desempenho</span>
       </div>
-      <h1 class="serif">Lexis Prep</h1>
-      <p class="auth-sub">Plataforma de alto desempenho com Tutor Gemini integrado, radar de concursos com IA, fichamentos em nuvem e trilha multiconcursos.</p>
+      <p class="auth-sub">Plataforma estratégica com Tutor Gemini integrado, radar de concursos em tempo real, fichamentos em nuvem e preparação para o CACD e carreiras de Estado.</p>
 
       <div class="field">
         <label for="email">E-mail</label>
@@ -307,11 +343,15 @@
   <!-- APLICAÇÃO LOGADA -->
   <div id="app-box" class="app-shell hidden">
     <aside class="sidebar">
-      <div class="brand-mark">
-        <div class="brand-badge">LP</div>
+      <div class="brand-mark-sidebar">
+        <div class="crest-mini">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="var(--gold)">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15.5l-3.5-3.5h7L12 17.5zM7 10v4h10v-4H7z"/>
+          </svg>
+        </div>
         <div>
-          <div class="serif" style="font-weight:700;font-size:18px;line-height:1.1;">Lexis Prep</div>
-          <div style="font-size:11px;color:var(--muted);">Workspace de Estudos</div>
+          <div class="serif" style="font-weight:700;font-size:18px;line-height:1.1;letter-spacing:0.02em;color:#fff;">Lexis Prep</div>
+          <div style="font-size:10px;color:var(--gold);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">CACD &amp; Concursos</div>
         </div>
       </div>
 
@@ -365,7 +405,7 @@
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px;">Disciplinas do Edital (CACD)</h3>
+          <h3 style="margin:0 0 8px;color:#fff;">Disciplinas do Edital (CACD)</h3>
           <p style="margin:0 0 16px;color:var(--muted);font-size:14px;">Clique em qualquer matéria para iniciar uma sessão direta no Tutor Gemini.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button class="chip-btn" onclick="startSubject('Política Internacional')">Política Internacional</button>
@@ -417,7 +457,7 @@
           </div>
           <div style="display:flex;gap:10px;">
             <input id="prompt" type="text" placeholder="Digite sua dúvida, tema de redação ou pedido de questões..." />
-            <button id="btn-ask" class="btn btn-primary">Enviar</button>
+            <button id="btn-ask" class="btn btn-gold">Enviar</button>
           </div>
         </div>
       </section>
@@ -429,7 +469,7 @@
             <h2 class="serif">Radar de Concursos</h2>
             <p>O Gemini pesquisa na web em tempo real para listar editais abertos, previstos e encerrados — com links das fontes.</p>
           </div>
-          <button id="btn-sync-ia" class="btn btn-primary">
+          <button id="btn-sync-ia" class="btn btn-gold">
             <i data-lucide="refresh-cw" width="16"></i> Atualizar Radar com Gemini
           </button>
         </div>
@@ -451,7 +491,7 @@
         <div id="radar-sources" class="sources-box hidden"></div>
 
         <div class="card" style="margin-top:24px;">
-          <h3 style="margin:0 0 12px;">Cadastrar edital manual no Firestore (opcional)</h3>
+          <h3 style="margin:0 0 12px;color:#fff;">Cadastrar edital manual no Firestore (opcional)</h3>
           <div class="grid-2">
             <div class="field">
               <label for="edital-titulo">Concurso / Órgão</label>
@@ -496,24 +536,24 @@
         <div class="grid-2" style="margin-bottom:20px;">
           <div class="card">
             <span class="nota-tag">ÁREA JURÍDICA &amp; DIPLOMACIA</span>
-            <h3 style="margin:10px 0 6px;">Carreiras de Estado</h3>
+            <h3 style="margin:10px 0 6px;color:#fff;">Carreiras de Estado</h3>
             <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Direito Constitucional, Administrativo, Internacional e peças discursivas.</p>
             <button class="btn btn-ghost" onclick="startSubject('Direito Constitucional')">Treinar no Tutor IA</button>
           </div>
           <div class="card">
             <span class="nota-tag">CONTROLE &amp; GESTÃO</span>
-            <h3 style="margin:10px 0 6px;">Área Fiscal &amp; Administrativa</h3>
+            <h3 style="margin:10px 0 6px;color:#fff;">Área Fiscal &amp; Administrativa</h3>
             <p style="color:var(--muted);font-size:14px;margin:0 0 14px;">Administração Pública, Raciocínio Lógico, Economia e análise de edital.</p>
             <button class="btn btn-ghost" onclick="startSubject('Administração Pública')">Treinar no Tutor IA</button>
           </div>
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px;">Gerador de Plano Cruzado (CACD + Outro Concurso)</h3>
+          <h3 style="margin:0 0 8px;color:#fff;">Gerador de Plano Cruzado (CACD + Outro Concurso)</h3>
           <p style="color:var(--muted);font-size:14px;margin:0 0 12px;">Informe o concurso secundário e peça ao Gemini um cronograma aproveitando a base do CACD.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <input id="multi-alvo" type="text" placeholder="Ex.: Consultor Legislativo, Analista TCU, Diplomacia..." style="flex:1;min-width:240px;" />
-            <button id="btn-multi-plano" class="btn btn-primary">Gerar plano com Gemini</button>
+            <button id="btn-multi-plano" class="btn btn-gold">Gerar plano com Gemini</button>
           </div>
         </div>
       </section>
@@ -570,7 +610,7 @@
             <label for="gemini-key">Chave da API do Google Gemini</label>
             <input id="gemini-key" type="password" placeholder="Cole sua chave AIza..." />
           </div>
-          <button id="btn-save-key" class="btn btn-primary">Salvar chave no navegador</button>
+          <button id="btn-save-key" class="btn btn-gold">Salvar chave no navegador</button>
           <p id="key-status" style="color:var(--muted);font-size:13px;margin-top:12px;"></p>
         </div>
       </section>
